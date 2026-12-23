@@ -2,7 +2,64 @@
 NAS ringan berbasis web untuk Android lama (Termux + PHP).
 
 ## Fitur
-Dashboard CPU/RAM/penyimpanan, file manager (arsip, preview, upload, Sampah), pengguna dengan 3 hak akses, log, restart/matikan.
+### Akun dan login
+- Pemasangan baru langsung diminta membuat akun admin.
+- Password minimal 8 karakter. Username: huruf kecil, angka, `-` atau `_`, maks. 20.
+- 5 kali salah dari IP dan username yang sama: dikunci sekitar 5 menit.
+- Keluar lewat halaman Pengaturan.
+
+| Hak akses | Warna | Bisa apa |
+|---|---|---|
+| Admin | Merah | Semua, termasuk pengguna, log, daya, wallpaper |
+| Editor | Biru | Melihat dan mengubah file |
+| Lihat saja | Hijau | Melihat dan mengunduh file |
+
+Semua pengguna bisa melihat seluruh penyimpanan.
+
+### Beranda
+- Jam, tanggal, foto profil, username, dan role.
+- CPU, RAM, swap, penyimpanan, baterai, suhu, uptime, kernel.
+- Peringatan: penyimpanan di atas 90%, baterai panas (>45 °C) atau lemah (<20%).
+
+### File
+- Folder, salin, potong, tempel, ganti nama, hapus, unduh.
+- Upload banyak file, dengan persen, kecepatan, sisa waktu, dan Batal.
+- ZIP, 7z, dan ekstrak (termasuk RAR).
+- Cari di folder, urutkan, tampilan Daftar atau Grid.
+- Thumbnail dan penampil foto/video dengan geser. Audio bisa diputar.
+- Sampah: bisa dipulihkan, terhapus otomatis setelah 30 hari.
+
+### Pengguna (khusus admin)
+- Daftar pengguna dengan tombol Edit: role, password, foto profil (maks. 5 MB), hapus.
+- Halaman terpisah untuk Tambah pengguna dan Status login.
+- Selalu tersisa minimal 1 admin. Akun sendiri tidak bisa dihapus atau diturunkan.
+
+### Pengaturan
+- Tema hitam atau terang, warna aksen, jeda refresh.
+- Wallpaper login dan beranda (admin).
+- Jaringan dan status Tailscale (admin).
+- Tentang Perangkat dan Tentang NAS (changelog).
+- Log aktivitas (admin).
+- Restart atau matikan, dengan password (admin).
+
+### Update dan Terminal (khusus admin)
+- **Nonaktif secara bawaan.** Aktifkan dari Termux: `touch ~/nas-data/aktifkan-admin`
+- Minta password lagi, terbuka 5 menit.
+- Update lewat zip: cek sintaks PHP, buat cadangan, bisa dikembalikan.
+- Terminal berjalan sebagai **root**, maks. 60 detik.
+
+### Sistem
+- Auto-start lewat Termux:Boot, server hidup lagi jika mati.
+- Tailscale dinyalakan saat start jika sudah dipasang.
+- Pemulihan jika web rusak: `sh ~/nas-update/pulih.sh`
+- Nama server: `~/nas-data/nama.txt`. Zona waktu: `~/nas-data/zona.txt`.
+- Data akun: `~/nas-data/akun` (jangan dibagikan).
+- Bisa dipasang di layar utama HP, dan punya tampilan desktop.
+
+### Batasan yang perlu diketahui
+- HTTP tanpa enkripsi. Pakai di jaringan tepercaya atau Tailscale, jangan port forwarding.
+- Belum diaudit keamanan.
+- Batas upload diset 2G. Di Android 32-bit nilai ini tidak valid (terlihat di log server).
 
 ## Yang diperlukan
 - Android **sudah root** (Magisk/KernelSU)
@@ -14,7 +71,7 @@ Dashboard CPU/RAM/penyimpanan, file manager (arsip, preview, upload, Sampah), pe
 ```sh
 pkg update
 pkg install -y git tsu
-git clone https://github.com/ridzangelica/sakunas
+git clone https://github.com/USERNAME/sakunas
 cd sakunas
 sh install.sh
 sudo sh ~/nas-start.sh
