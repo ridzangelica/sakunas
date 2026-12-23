@@ -89,6 +89,7 @@ row('Core',preg_match_all('/^processor/m',$ci));
 echo '<div class="info" id="info"></div>';
 ?></details>
 <details class="c"><summary>ℹ️<br>Tentang NAS</summary><?php $log=[
+'2.0.1'=>['Nama pemegang lisensi menjadi ridzangelica','Alamat GitHub di README diisi'],
 '2.0'=>['Rilis publik pertama dengan nama SakuNAS','Nama server dan zona waktu bisa diatur','Update web dan Terminal nonaktif secara bawaan','README dan lisensi MIT'],
 '1.11 (development)'=>['Data akun dipisah ke folder nas-data','Nama server menjadi labubu','Halaman Pengguna dipisah: daftar, tambah pengguna, dan status login','Pemasangan baru langsung diminta membuat akun admin','Harus selalu ada minimal 1 admin','Username yang sudah dipakai tidak bisa ditambahkan lagi'],
 '1.10 (development)'=>['Jam dan tanggal pindah ke sebelah nama NAS di Beranda','Foto profil, username, dan role tampil di Beranda','Role diberi warna: Admin merah, Editor biru, Lihat saja hijau','Warna role juga tampil di daftar Pengguna'],

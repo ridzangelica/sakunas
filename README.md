@@ -71,7 +71,7 @@ Semua pengguna bisa melihat seluruh penyimpanan.
 ```sh
 pkg update
 pkg install -y git tsu
-git clone https://github.com/USERNAME/sakunas
+git clone https://github.com/ridzangelica/sakunas
 cd sakunas
 sh install.sh
 sudo sh ~/nas-start.sh
