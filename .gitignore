@@ -1,0 +1,5 @@
+config*.php
+nas-data/
+.nas*
+*.log
+*.zip
