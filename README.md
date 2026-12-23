@@ -104,4 +104,4 @@ for d in $(sudo ls /mnt/media_rw); do ln -sfn /mnt/media_rw/$d ~/drives/$d; done
 Server berjalan sebagai **root** lewat HTTP tanpa enkripsi. Pakai hanya di jaringan tepercaya atau Tailscale, jangan port-forward ke internet. Semua pengguna bisa melihat seluruh penyimpanan. Belum diaudit keamanan.
 
 ## Lisensi
-MIT. Dibuat oleh ridz & Claude.
+Hak cipta dilindungi (All Rights Reserved), lihat file LICENSE. Dibuat oleh ridz & Claude.
